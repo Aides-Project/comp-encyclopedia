@@ -1,5 +1,5 @@
 // Explicit developer check against a fresh loopback debug host. No model or user account.
-// --public adds one anonymous article + entity read and ephemeral workspace-only changes.
+// --public adds bounded anonymous Wikimedia reads and ephemeral workspace-only changes.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
@@ -74,6 +74,7 @@ try {
 
   for (const entry of ['wikipedia', 'wikidata']) {
     const wiki = entry === 'wikipedia'
+    const search = wiki ? 'search' : 'searchentities'
     const detail = wiki ? 'article' : 'getentity'
     const bind = async (kind, extra) => {
       await change('bind', { binding: { area, installation, kind, entry, enabled: true, ...extra } })
@@ -84,7 +85,7 @@ try {
     const { dataset } = await change('createDataset', { area, installation, entry, name: entry })
     const grant = await bind('connector', {
       slots: { [entry]: { dataset, permissions: ['read', 'manage'] } },
-      operations: mode ? ['saved', detail, 'save', 'remove'] : ['saved', detail],
+      operations: mode ? ['saved', search, detail, 'save', 'remove'] : ['saved', detail],
       dataPurposes: mode ? ['display', 'storage'] : ['display']
     })
     const pages = {}
@@ -95,13 +96,13 @@ try {
       assert.deepEqual(page, JSON.parse(readFileSync(new URL('../component/' + kind + 's/' + entry + '.json', import.meta.url))))
       pages[kind] = scope
     }
-    async function invoke(kind, operation, input) {
+    async function invoke(kind, operation, input, source = operation) {
       const requestID = id()
-      const fields = { ...pages[kind], requestID, operation, input, source: operation,
+      const fields = { ...pages[kind], requestID, operation, input, source,
         timeZone: 'UTC', locale: 'en', readOnly: operation === 'saved' }
       let reply = await api('invoke', fields)
       if (!fields.readOnly) {
-        assert(mode === '--public' && [detail, 'save', 'remove'].includes(operation))
+        assert(mode === '--public' && [search, detail, 'save', 'remove'].includes(operation))
         assert.equal(reply.status, 'waiting')
         reply = await api('approve', { ...fields, approval: requestID, allow: true })
       }
@@ -115,10 +116,35 @@ try {
     assert.deepEqual(await read('widget'), before)
     console.log(entry, 'matched verified View + Widget, empty local list', mode ? 'storage enabled' : 'display only')
     if (!mode) continue
+    const query = { language: 'en', query: 'Les Misérables' }
+    const first = await invoke('view', search, query, 'search')
+    assert.equal(first.status, 'ok')
+    assert.ok(first.next)
+    const second = await invoke('view', search, { ...query, cursor: first.next }, 'next')
+    assert.equal(second.status, 'ok')
+    assert.ok(second.items.length)
+    const candidates = [...first.items, ...second.items].map(item => wiki ? item.pageid : item.qid)
+    assert.ok(candidates.includes(wiki ? '61489' : 'Q180736'))
+    assert.ok(candidates.includes(wiki ? '237789' : 'Q830581'))
+    console.log(entry, 'separate novel and musical IDs across two authorized pages', first.items.length, second.items.length)
+    if (wiki) {
+      const chinese = await invoke('view', detail, { language: 'zh', pageid: '17675' })
+      assert.equal(chinese.status, 'ok')
+      assert.equal(chinese.items[0].qid, 'Q180736')
+      console.log(entry, 'Chinese edition', chinese.favoriteID, chinese.favoriteRevision)
+    }
     const result = await invoke('view', detail, wiki ? { language: 'en', pageid: '61489' } : { language: 'zh', qid: 'Q180736' })
     assert(['ok', 'partial'].includes(result.status), entry + ' ' + result.status)
     assert.equal(result.items[0].qid, 'Q180736')
     console.log(entry, 'authorized public detail', result.status, result.favoriteID, result.favoriteRevision)
+    if (!wiki) {
+      assert.ok(result.items[0].english && result.items[0].chinese)
+      for (const property of ['P50', 'P577']) {
+        const claims = result.claims.filter(claim => claim.property === property && claim.references)
+        assert.ok(claims.length)
+        console.log(entry, property, 'claims with references', claims.length)
+      }
+    }
     const record = { id: id(), source: result.source, language: result.language, fetched: result.fetched,
       title: result.favoriteTitle, objectID: result.favoriteID, revision: result.favoriteRevision,
       permalink: result.favoriteURL, citation: result.favoriteCitation }
