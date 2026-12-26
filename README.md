@@ -1,82 +1,76 @@
-# Writing
+# Encyclopedia for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Find Wikipedia articles and compare Wikidata entities across languages. Follow an author or publication date back to a specific revision, then save the citation in your workspace. You can use either source independently.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Wikipedia searches article titles and text in the selected edition. Check the page ID, redirect target, introduction, revision time, contributor history and linked Wikidata ID. Choose a specific article before citing a disambiguation result.
+- Wikidata searches labels and aliases. Look up a QID to compare language links, statements, ranks, qualifiers and references. A missing translation or citation remains a gap. Search snippets only help select a candidate.
+- Each widget shows up to three local bookmarks, newest first. Expand a row to see the source and page ID or QID. Reloading only checks local snapshots. Open the widget heading to return to the source and check the current revision.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. Enable Encyclopedia in an Area. Choose Wikipedia, Wikidata or both. Allow search and detail reads on each selected source. Keep the local list operation enabled and select a separate dataset managed by Encyclopedia for each source. With display access alone you can read articles and entities. The bookmark list stays empty.
+2. Choose a language and search for a short phrase. Use **Next page** while the phrase and language stay the same. Copy the chosen number into **Page ID for this edition** or **QID** and press Return. Edits clear results and the continuation. Choose a new page ID after changing editions.
+3. To compare languages, copy the article’s linked QID to **Wikidata entities**. Check the language links and verify the same QID on each article. A translated title alone cannot establish a match. See **Language links, reuse and troubleshooting** for disambiguation, attribution and retry guidance.
+4. Copy a citation from the revision details. To keep a bookmark, first enable storage in the source settings and allow local changes. Read the detail again, choose **Bookmark this revision** and approve on the same device within five minutes. If the offer expires, recheck the original before saving.
+5. Expand a saved row and choose **Check current revision** to read the latest version in its saved language, or **Remove bookmark** to delete that local row. Skip 20, 40 or more bookmarks and refresh to see older rows. Set the count to 0 and refresh for the newest. After a conflict or missing receipt, refresh and review the list before retrying.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Search for “Les Misérables”. Distinguish the novel from the stage musical by their descriptions and identifiers. Compare the English and Chinese article links on the novel’s Wikidata item. Look up its author (P50) and publication date (P577). Check whether a date refers to a particular edition and how precise it is. A year alone cannot establish the first edition.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+For a guided check, ask “Which source supports each date? Show the revision links and flag conflicting claims.” Select **Check articles and citations** in Chat and choose the Area, source, language and permitted model. Each response ends tool use for that turn. Select a candidate ID and approve a new request to check its details. With model access off, use the native pages to read and copy citations.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2 and serviceGroups v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
+
+The available editions and search languages are English, Chinese, French, German, Japanese, Spanish, Italian, Portuguese, Korean and Russian. [Wikimedia limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits) apply across sites. The host sends identified, serialized requests under the [Action API rules](https://wikitech.wikimedia.org/wiki/Robot_policy). Respect the retry interval. If a source is offline, unavailable, incomplete or timed out, keep results from the other source and report what could not be checked.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+The selected service receives only the search terms or identifier, language, relevant continuation and host request metadata. Leave private details out of queries. Remote reads never edit Wikimedia. Results and linked text are untrusted material. Native display, model processing and local storage require separate approval. The Skill uses a limited projection for the permitted model and turn. It cannot edit bookmarks. There is no background refresh, indexing or embedding operation.
+
+Bookmarks retain only source, language, title, object ID, revision, retrieval time, permanent link and citation with local record metadata. Article text, search terms and claims are excluded. While authorized, copy any citations you need. Bulk export is unavailable. Revoking storage or source access in the Area clears derived bookmarks for that source. Independent user data stays intact. On reinstall, explicitly select each source and its dataset again. Revoked records do not return. Keep the working installation if an upgrade fails.
+
+For Wikipedia reuse, keep the title, Wikipedia contributors, article and history links, revision link, applicable license and any additional credits. Check the page notices and [Wikimedia terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use). Mark translations or edits and follow the applicable share-alike conditions, usually [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Data_access) is CC0. Check rights separately for media and external references.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/encyclopedia-1.0.0.zip dist/encyclopedia-1.0.0.zip.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+With a CLI that supports serviceGroups and ZIP inspection, set AIDES_DEBUG_SERVER to the matching absolute debug AidesServer path. Run the offline installation check from this repository. It creates a disposable workspace with an empty dataset per source, verifies the pages and widgets, and uninstalls the package.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/encyclopedia-1.0.0.zip
+node test/isolated.mjs dist/encyclopedia-1.0.0.zip
+~~~
+
+Only when public reads are permitted, add `--public` to the last command. This performs seven serial reads. It checks two search pages per source, the English and Chinese articles and the novel’s Wikidata item. It also approves a local save for each source, verifies the exact widget row and removes it. The generic CLI’s local-only `saved` fixture should be denied without the matching detail permission.
+
+Use an isolated debug AidesDesktop for normal, empty, error and denied previews of both views and widgets in English and zh-Hans. Install from the ZIP in a disposable workspace. Check each source alone, revoke one while reading the other, test stale row versions on a second client, then remove and reinstall. Only component/ belongs in the runtime archive. Do not publish during testing.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md). Include synthetic cases for both allowed and denied calls. Update both languages and the [changelog](CHANGELOG.md) together.
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+The package is [MIT licensed](LICENSE). Retain the notice. Source content remains subject to the rights described under Permissions.

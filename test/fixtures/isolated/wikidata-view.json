@@ -1,0 +1,12 @@
+{
+  "connector": "wikidata",
+  "page": "wikidata",
+  "kind": "view",
+  "operation": "saved",
+  "input": {
+    "limit": 20,
+    "offset": 0,
+    "sort": "fetched",
+    "descending": true
+  }
+}
