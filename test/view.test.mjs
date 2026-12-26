@@ -109,4 +109,60 @@ for (const [id, search, detail, key] of [
       }
     }
   })
+
+  test(id + ' bookmarks exactly one current citation and never saves article text or claims', () => {
+    assert.deepEqual(page.dataSources.map(item => item.operation), ['saved'])
+    const [saved] = page.dataSources
+    assert.equal(saved.id, 'saved')
+    for (const offset of [0, 20, 40]) {
+      assert.deepEqual(bind(saved.input, { state: { ...state, offset } }),
+        { limit: 20, offset, sort: 'fetched', descending: true })
+    }
+    assert.equal(state.offset, 0)
+    const context = {
+      state, data: { saved: { revision: 9 } }, result: fixture.output,
+      new: { id: '9c79a670-65be-4f67-aa59-be2cd0feb323' }
+    }
+    const { input, operation } = actions.save
+    assert.equal(operation, 'save')
+    const [item] = fixture.output.items
+    assert.deepEqual(bind(input, context), {
+      revision: 9, records: [{
+        id: context.new.id, source: id, language: fixture.output.language,
+        title: item.title, objectID: item[key], revision: item.revision,
+        permalink: item.permalink, citation: item.citation, fetched: fixture.output.fetched
+      }]
+    })
+    for (const result of [undefined, { status: 'empty' }, { status: 'disambiguation' },
+      { ...fixture.output, favoriteCitation: undefined }]) {
+      assert.throws(() => bind(input, { ...context, result }), /Missing/)
+    }
+    assert.throws(() => bind(input, { ...context, data: {} }), /Missing/)
+    assert.deepEqual(bind(input, { ...context, result: { ...fixture.output, favoriteTitle: '$state.query' } })
+      .records[0].title, '$state.query')
+  })
+
+  test(id + ' rechecks the saved edition and passes both observed versions to removal', () => {
+    const table = nodes.find(node => node.type === 'table' && node.source === 'saved')
+    for (const field of ['objectID', 'source', 'revision', 'language', 'fetched', 'permalink', 'citation']) {
+      assert.ok(table.fields.includes(field))
+    }
+    const context = {
+      row: { id: '9c79a670-65be-4f67-aa59-be2cd0feb323', version: 6, objectID: fixture.input[key], language: 'zh' },
+      data: { saved: { revision: 23 } }, state
+    }
+    assert.deepEqual(walk(table.children).filter(node => node.type === 'button').map(node => node.action),
+      ['recheck', 'remove'])
+    assert.equal(actions.recheck.operation, detail)
+    assert.deepEqual(bind(actions.recheck.input, context), { language: 'zh', [key]: fixture.input[key] })
+    assert.equal(actions.remove.operation, 'remove')
+    assert.deepEqual(bind(actions.remove.input, context), { id: context.row.id, version: 6, revision: 23 })
+    assert.throws(() => bind(actions.remove.input, { ...context, row: { id: context.row.id } }), /Missing/)
+    assert.throws(() => bind(actions.remove.input, { ...context, data: {} }), /Missing/)
+    for (const action of ['save', 'remove']) {
+      assert.deepEqual(result(action, undefined)[0].fields, ['changed', 'revision'])
+      assert.deepEqual(nodes.filter(node => node.action === action && node.type !== 'result')
+        .map(node => node.type), ['button'])
+    }
+  })
 }

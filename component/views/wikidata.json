@@ -4,8 +4,15 @@
   "accessibility": "@l10n:page.wikidata.help",
   "emptyState": "@l10n:page.empty",
   "errorState": "@l10n:page.error",
-  "state": {"language":"en","query":"","qid":""},
-  "dataSources": [],
+  "state": {"language":"en","query":"","qid":"","offset":0},
+  "dataSources": [
+    {
+      "id": "saved",
+      "name": "@l10n:page.saved",
+      "operation": "saved",
+      "input": {"limit":20,"offset":"$state.offset","sort":"fetched","descending":true}
+    }
+  ],
   "actions": [
     {
       "id": "search",
@@ -24,6 +31,39 @@
       "name": "@l10n:page.getentity",
       "operation": "getentity",
       "input": {"language":"$state.language","qid":"$state.qid"}
+    },
+    {
+      "id": "save",
+      "name": "@l10n:page.save",
+      "operation": "save",
+      "input": {
+        "revision": "$data.saved.revision",
+        "records": [
+          {
+            "id": "$new.id",
+            "source": "$result.source",
+            "language": "$result.language",
+            "title": "$result.favoriteTitle",
+            "objectID": "$result.favoriteID",
+            "revision": "$result.favoriteRevision",
+            "fetched": "$result.fetched",
+            "permalink": "$result.favoriteURL",
+            "citation": "$result.favoriteCitation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recheck",
+      "name": "@l10n:page.recheck",
+      "operation": "getentity",
+      "input": {"language":"$row.language","qid":"$row.objectID"}
+    },
+    {
+      "id": "remove",
+      "name": "@l10n:page.remove",
+      "operation": "remove",
+      "input": {"revision":"$data.saved.revision","id":"$row.id","version":"$row.version"}
     }
   ],
   "layout": [
@@ -179,8 +219,24 @@
       "fields": ["citation"],
       "columns": {"citation":{"label":"@l10n:page.citation","format":"lines"}}
     },
-    {"type":"text","text":"@l10n:page.wikidata.rights"},
-    {"type":"text","text":"@l10n:page.wikidata.context"},
+    {"type":"button","title":"@l10n:page.save","action":"save"},
+    {"type":"text","text":"@l10n:page.saveNote"},
+    {
+      "type": "result",
+      "action": "save",
+      "fields": ["changed","revision"],
+      "columns": {"changed":{"label":"@l10n:page.changed"},"revision":{"label":"@l10n:page.savedRevision"}}
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:page.help",
+      "children": [
+        {"type":"text","text":"@l10n:page.wikidata.context"},
+        {"type":"text","text":"@l10n:page.wikidata.reading"},
+        {"type":"text","text":"@l10n:page.wikidata.rights"},
+        {"type":"text","text":"@l10n:page.retry"}
+      ]
+    },
     {
       "type": "result",
       "action": "getentity",
@@ -199,7 +255,7 @@
       "type": "result",
       "action": "getentity",
       "itemsKey": "claims",
-      "title": "@l10n:page.wikidata.reading",
+      "title": "@l10n:page.claims",
       "fields": ["property","value","kind","rank","qualifiers","references","statement"],
       "columns": {
         "property": {"label":"@l10n:page.property"},
@@ -211,6 +267,79 @@
         "statement": {"label":"@l10n:page.statement"}
       }
     },
-    {"type":"text","text":"@l10n:page.retry"}
+    {
+      "type": "group",
+      "title": "@l10n:page.saved",
+      "children": [
+        {"type":"text","text":"@l10n:page.snapshot"},
+        {
+          "type": "result",
+          "action": "remove",
+          "fields": ["changed","revision"],
+          "columns": {"changed":{"label":"@l10n:page.changed"},"revision":{"label":"@l10n:page.savedRevision"}}
+        },
+        {"type":"stat","source":"saved","title":"@l10n:page.total","fields":["total"]},
+        {
+          "type": "table",
+          "source": "saved",
+          "fields": ["title","language","revision","fetched","source","objectID","permalink","citation"],
+          "columns": {
+            "title": {"label":"@l10n:page.title"},
+            "language": {"label":"@l10n:page.language"},
+            "revision": {"label":"@l10n:page.revision"},
+            "fetched": {"label":"@l10n:page.fetched","format":"dateTime","timeZone":"local"},
+            "source": {"label":"@l10n:page.source","detail":true},
+            "objectID": {"label":"@l10n:page.qid","detail":true},
+            "permalink": {"label":"@l10n:page.permalink","detail":true},
+            "citation": {"label":"@l10n:page.savedCitation","detail":true}
+          },
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {"type":"button","title":"@l10n:page.recheck","action":"recheck"},
+                {"type":"button","title":"@l10n:page.remove","action":"remove"}
+              ]
+            },
+            {
+              "type": "result",
+              "action": "recheck",
+              "itemsKey": "summary",
+              "fields": ["status","source","language","fetched","retryAfter"],
+              "columns": {
+                "status": {"label":"@l10n:page.status"},
+                "source": {"label":"@l10n:page.source"},
+                "language": {"label":"@l10n:page.language"},
+                "fetched": {"label":"@l10n:page.fetched","format":"dateTime","timeZone":"local"},
+                "retryAfter": {"label":"@l10n:page.retryAfter"}
+              }
+            },
+            {
+              "type": "result",
+              "action": "recheck",
+              "itemsKey": "items",
+              "fields": ["title","qid","revision","timestamp","permalink"],
+              "columns": {
+                "title": {"label":"@l10n:page.title"},
+                "qid": {"label":"@l10n:page.qid"},
+                "revision": {"label":"@l10n:page.revision"},
+                "timestamp": {"label":"@l10n:page.timestamp","format":"dateTime","timeZone":"local"},
+                "permalink": {"label":"@l10n:page.permalink"}
+              }
+            },
+            {
+              "type": "result",
+              "action": "recheck",
+              "itemsKey": "items",
+              "title": "@l10n:page.citation",
+              "fields": ["citation"],
+              "columns": {"citation":{"label":"@l10n:page.citation","format":"lines"}}
+            }
+          ]
+        },
+        {"type":"text","text":"@l10n:page.paging"},
+        {"type":"number","integer":true,"id":"offset","title":"@l10n:page.offset","required":true}
+      ]
+    }
   ]
 }
