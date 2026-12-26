@@ -1,0 +1,12 @@
+{
+  "connector": "wikipedia",
+  "page": "wikipedia",
+  "kind": "widget",
+  "operation": "saved",
+  "input": {
+    "limit": 3,
+    "offset": 0,
+    "sort": "fetched",
+    "descending": true
+  }
+}
