@@ -63,7 +63,7 @@ node "$AIDES_COMPONENT_CLI" inspect dist/encyclopedia-1.0.0.zip
 node test/isolated.mjs dist/encyclopedia-1.0.0.zip
 ~~~
 
-Only when public reads are permitted, add `--public` to the last command. This checks the English Wikipedia article and Chinese Wikidata item for the novel, approves a local save, verifies the exact widget row and removes it. The generic CLI’s local-only `saved` fixture should be denied without the matching detail permission.
+Only when public reads are permitted, add `--public` to the last command. This performs seven serial reads. It checks two search pages per source, the English and Chinese articles and the novel’s Wikidata item. It also approves a local save for each source, verifies the exact widget row and removes it. The generic CLI’s local-only `saved` fixture should be denied without the matching detail permission.
 
 Use an isolated debug AidesDesktop for normal, empty, error and denied previews of both views and widgets in English and zh-Hans. Install from the ZIP in a disposable workspace. Check each source alone, revoke one while reading the other, test stale row versions on a second client, then remove and reinstall. Only component/ belongs in the runtime archive. Do not publish during testing.
 
