@@ -1,0 +1,183 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.wikipedia.name",
+  "accessibility": "@l10n:page.wikipedia.help",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {"language":"en","query":"","pageid":""},
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search",
+      "name": "@l10n:page.search",
+      "operation": "search",
+      "input": {"language":"$state.language","query":"$state.query"}
+    },
+    {
+      "id": "next",
+      "name": "@l10n:page.next",
+      "operation": "search",
+      "input": {"language":"$state.language","query":"$state.query","cursor":"$result.next"}
+    },
+    {
+      "id": "article",
+      "name": "@l10n:page.article",
+      "operation": "article",
+      "input": {"language":"$state.language","pageid":"$state.pageid"}
+    }
+  ],
+  "layout": [
+    {"type":"binding","title":"@l10n:page.binding"},
+    {
+      "type": "form",
+      "children": [
+        {"type":"text","text":"@l10n:page.privacy"},
+        {
+          "type": "picker",
+          "id": "language",
+          "title": "@l10n:page.wikipedia.language",
+          "options": ["en","zh","fr","de","ja","es","it","pt","ko","ru"],
+          "optionLabels": [
+            "@l10n:page.lang.en",
+            "@l10n:page.lang.zh",
+            "@l10n:page.lang.fr",
+            "@l10n:page.lang.de",
+            "@l10n:page.lang.ja",
+            "@l10n:page.lang.es",
+            "@l10n:page.lang.it",
+            "@l10n:page.lang.pt",
+            "@l10n:page.lang.ko",
+            "@l10n:page.lang.ru"
+          ],
+          "required": true
+        },
+        {"type":"search","id":"query","title":"@l10n:page.wikipedia.query","required":true,"action":"search"},
+        {
+          "type": "row",
+          "children": [
+            {"type":"button","title":"@l10n:page.search","action":"search"},
+            {"type":"button","title":"@l10n:page.next","action":"next"}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "summary",
+      "fields": ["status","source","language","fetched","retryAfter"],
+      "columns": {
+        "status": {"label":"@l10n:page.status"},
+        "source": {"label":"@l10n:page.source"},
+        "language": {"label":"@l10n:page.language"},
+        "fetched": {"label":"@l10n:page.fetched","format":"dateTime","timeZone":"local"},
+        "retryAfter": {"label":"@l10n:page.retryAfter"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "items",
+      "title": "@l10n:page.wikipedia.choose",
+      "fields": ["title","snippet","pageid"],
+      "columns": {
+        "title": {"label":"@l10n:page.title"},
+        "snippet": {"label":"@l10n:page.snippet"},
+        "pageid": {"label":"@l10n:page.pageid","format":"lines"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "next",
+      "itemsKey": "summary",
+      "fields": ["status","source","language","fetched","retryAfter"],
+      "columns": {
+        "status": {"label":"@l10n:page.status"},
+        "source": {"label":"@l10n:page.source"},
+        "language": {"label":"@l10n:page.language"},
+        "fetched": {"label":"@l10n:page.fetched","format":"dateTime","timeZone":"local"},
+        "retryAfter": {"label":"@l10n:page.retryAfter"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "next",
+      "itemsKey": "items",
+      "title": "@l10n:page.wikipedia.choose",
+      "fields": ["title","snippet","pageid"],
+      "columns": {
+        "title": {"label":"@l10n:page.title"},
+        "snippet": {"label":"@l10n:page.snippet"},
+        "pageid": {"label":"@l10n:page.pageid","format":"lines"}
+      }
+    },
+    {
+      "type": "form",
+      "children": [
+        {"type":"input","id":"pageid","title":"@l10n:page.wikipedia.input","required":true,"action":"article"},
+        {"type":"button","title":"@l10n:page.article","action":"article"}
+      ]
+    },
+    {
+      "type": "result",
+      "action": "article",
+      "itemsKey": "summary",
+      "fields": ["status","source","language","fetched","retryAfter"],
+      "columns": {
+        "status": {"label":"@l10n:page.status"},
+        "source": {"label":"@l10n:page.source"},
+        "language": {"label":"@l10n:page.language"},
+        "fetched": {"label":"@l10n:page.fetched","format":"dateTime","timeZone":"local"},
+        "retryAfter": {"label":"@l10n:page.retryAfter"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "article",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "pageid",
+        "redirectedFrom",
+        "disambiguation",
+        "extract",
+        "qid",
+        "attribution",
+        "history",
+        "revision",
+        "timestamp",
+        "url",
+        "permalink",
+        "license",
+        "licenseURL"
+      ],
+      "columns": {
+        "title": {"label":"@l10n:page.title"},
+        "pageid": {"label":"@l10n:page.pageid"},
+        "redirectedFrom": {"label":"@l10n:page.redirectedFrom"},
+        "disambiguation": {"label":"@l10n:page.disambiguation"},
+        "extract": {"label":"@l10n:page.extract"},
+        "qid": {"label":"@l10n:page.qid"},
+        "attribution": {"label":"@l10n:page.attribution"},
+        "history": {"label":"@l10n:page.history"},
+        "revision": {"label":"@l10n:page.revision"},
+        "timestamp": {"label":"@l10n:page.timestamp","format":"dateTime","timeZone":"local"},
+        "url": {"label":"@l10n:page.url"},
+        "permalink": {"label":"@l10n:page.permalink"},
+        "license": {"label":"@l10n:page.license"},
+        "licenseURL": {"label":"@l10n:page.licenseURL"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "article",
+      "itemsKey": "items",
+      "title": "@l10n:page.citation",
+      "fields": ["citation"],
+      "columns": {"citation":{"label":"@l10n:page.citation","format":"lines"}}
+    },
+    {"type":"text","text":"@l10n:page.wikipedia.rights"},
+    {"type":"text","text":"@l10n:page.wikipedia.context"},
+    {"type":"text","text":"@l10n:page.retry"}
+  ]
+}
