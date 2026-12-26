@@ -1,16 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "encyclopedia",
-  "name": "encyclopedia",
+  "name": "Encyclopedia",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Find Wikipedia articles and compare Wikidata entities across languages.",
   "license": "MIT",
-  "skills": [
-    {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
-    }
+  "keywords": ["Wikipedia", "Wikidata", "citation", "entity", "百科", "维基百科", "维基数据", "引用"],
+  "connectors": [
+    {"id": "wikipedia", "name": "Wikipedia", "entry": "connector/wikipedia.json"}
   ]
 }

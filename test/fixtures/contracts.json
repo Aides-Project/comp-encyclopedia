@@ -1,0 +1,177 @@
+[
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "fr.evil",
+      "query": "Paris"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Paris",
+      "language": "en",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": 42
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "pageid": "1",
+      "headers": {}
+    },
+    "expect": "deny"
+  }
+]
