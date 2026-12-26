@@ -6,9 +6,83 @@
   "minAidesVersion": "0.8.3",
   "description": "Find Wikipedia articles and compare Wikidata entities across languages.",
   "license": "MIT",
-  "keywords": ["Wikipedia", "Wikidata", "citation", "entity", "百科", "维基百科", "维基数据", "引用"],
+  "keywords": [
+    "Wikipedia",
+    "Wikidata",
+    "citation",
+    "entity",
+    "百科",
+    "维基百科",
+    "维基数据",
+    "引用"
+  ],
   "connectors": [
-    {"id": "wikipedia", "name": "Wikipedia", "entry": "connector/wikipedia.json"},
-    {"id": "wikidata", "name": "Wikidata", "entry": "connector/wikidata.json"}
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "entry": "connector/wikipedia.json"
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "entry": "connector/wikidata.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "encyclopedia",
+      "name": "Check articles and citations",
+      "entry": "skills/encyclopedia/SKILL.md",
+      "optionalRequires": [
+        "connector:wikipedia",
+        "connector:wikidata"
+      ],
+      "aliases": [
+        "Wikipedia",
+        "Wikidata",
+        "核对百科条目",
+        "查证作者和出版日期"
+      ],
+      "examples": [
+        "Which revision supports this publication date?",
+        "《悲惨世界》原著与音乐剧如何区分？请核对作者和首版年代，附中英文出处。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia articles",
+      "entry": "views/wikipedia.json",
+      "requires": [
+        "connector:wikipedia"
+      ]
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata entities",
+      "entry": "views/wikidata.json",
+      "requires": [
+        "connector:wikidata"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia bookmarks",
+      "entry": "widgets/wikipedia.json",
+      "requires": [
+        "connector:wikipedia"
+      ]
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata bookmarks",
+      "entry": "widgets/wikidata.json",
+      "requires": [
+        "connector:wikidata"
+      ]
+    }
   ]
 }

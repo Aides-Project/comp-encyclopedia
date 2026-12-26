@@ -112,3 +112,25 @@ test('Fixtures exercise each allowed operation and its denial boundary', () => {
     assert.ok(detail.favoriteCitation.includes(item.license))
   }
 })
+
+test('Independent entry labels and generic search states remain bilingual', () => {
+  const en = load('locales/en.json')
+  const zh = load('locales/zh-Hans.json')
+  assert.deepEqual(new Set(Object.keys(en)), new Set(Object.keys(zh)))
+  for (const kind of ['skill', 'connector', 'view', 'widget']) {
+    for (const entry of manifest[kind + 's']) {
+      const key = kind + '.' + entry.id + '.name'
+      assert.equal(en[key], entry.name)
+      assert.ok(zh[key].trim())
+      if (kind === 'view' || kind === 'widget') {
+        assert.deepEqual(entry.requires, ['connector:' + entry.id])
+      }
+    }
+  }
+  for (const key of ['ui.no_results', 'ui.no_visible_entries']) {
+    assert.doesNotMatch(en[key], /bookmark/i)
+    assert.doesNotMatch(zh[key], /收藏/)
+  }
+  assert.match(en['page.saveNote'], /storage/)
+  assert.match(zh['page.saveNote'], /存储/)
+})
