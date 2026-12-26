@@ -10,25 +10,25 @@ Find Wikipedia articles and compare Wikidata entities across languages. Follow a
 
 - Wikipedia searches article titles and text in the selected edition. Check the page ID, redirect target, introduction, revision time, contributor history and linked Wikidata ID. Choose a specific article before citing a disambiguation result.
 - Wikidata searches labels and aliases. Look up a QID to compare language links, statements, ranks, qualifiers and references. A missing translation or citation remains a gap. Search snippets only help select a candidate.
-- Each source has a read-only widget for local bookmarks. Check the language, revision and retrieval time. These snapshots can go stale. Reopen the source and read the object again to check for changes.
+- Each widget shows up to three local bookmarks, newest first. Expand a row to see the source and page ID or QID. Reloading only checks local snapshots. Open the widget heading to return to the source and check the current revision.
 
 ## Getting started
 
-1. In the intended Area, enable Encyclopedia and select Wikipedia, Wikidata or both. Allow the native reads for the selected source. For bookmarks, choose a separate workspace dataset per source and enable its local operations.
-2. Choose a search language. Enter a short phrase, then search. Use the page ID in the same Wikipedia edition or the QID in Wikidata to read the selected result. Check the revision and copy its citation.
-3. To see another page, keep the query and language unchanged and use the next cursor from that search. Start a new search after changing either value, switching source or reconnecting.
-4. To compare across sources, copy the article’s linked QID to Wikidata. Check the language links and open the corresponding Wikipedia editions. Do not identify two works by translated titles alone.
-5. To keep a reference, review the retrieved edition and approve a local bookmark. Add the corresponding widget if useful. Select a saved row to remove it. If another device changed the dataset, refresh and review the current row before confirming. If the receipt is missing, check the list before retrying.
+1. Enable Encyclopedia in an Area. Choose Wikipedia, Wikidata or both. Allow search and detail reads on each selected source. Keep the local list operation enabled and select a separate dataset managed by Encyclopedia for each source. With display access alone you can read articles and entities. The bookmark list stays empty.
+2. Choose a language and search for a short phrase. Use **Next page** while the phrase and language stay the same. Copy the chosen number into **Page ID for this edition** or **QID** and press Return. Edits clear results and the continuation. Choose a new page ID after changing editions.
+3. To compare languages, copy the article’s linked QID to **Wikidata entities**. Check the language links and verify the same QID on each article. A translated title alone cannot establish a match. See **Language links, reuse and troubleshooting** for disambiguation, attribution and retry guidance.
+4. Copy a citation from the revision details. To keep a bookmark, first enable storage in the source settings and allow local changes. Read the detail again, choose **Bookmark this revision** and approve on the same device within five minutes. If the offer expires, recheck the original before saving.
+5. Expand a saved row and choose **Check current revision** to read the latest version in its saved language, or **Remove bookmark** to delete that local row. Skip 20, 40 or more bookmarks and refresh to see older rows. Set the count to 0 and refresh for the newest. After a conflict or missing receipt, refresh and review the list before retrying.
 
 ## Examples
 
 Search for “Les Misérables”. Distinguish the novel from the stage musical by their descriptions and identifiers. Compare the English and Chinese article links on the novel’s Wikidata item. Look up its author (P50) and publication date (P577). Check whether a date refers to a particular edition and how precise it is. A year alone cannot establish the first edition.
 
-For a guided check, ask “Which source supports each date? Show the revision links and flag conflicting claims.” Select the intended source for each approved model request. When model access is off, read and copy the citations in the native pages.
+For a guided check, ask “Which source supports each date? Show the revision links and flag conflicting claims.” Select **Check articles and citations** in Chat and choose the Area, source, language and permitted model. Each response ends tool use for that turn. Select a candidate ID and approve a new request to check its details. With model access off, use the native pages to read and copy citations.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on a compatible workspace host and client. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
+Use Aides 0.8.3 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2 and serviceGroups v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
 
 The available editions and search languages are English, Chinese, French, German, Japanese, Spanish, Italian, Portuguese, Korean and Russian. [Wikimedia limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits) apply across sites. The host sends identified, serialized requests under the [Action API rules](https://wikitech.wikimedia.org/wiki/Robot_policy). Respect the retry interval. If a source is offline, unavailable, incomplete or timed out, keep results from the other source and report what could not be checked.
 
@@ -36,7 +36,7 @@ The available editions and search languages are English, Chinese, French, German
 
 The selected service receives only the search terms or identifier, language, relevant continuation and host request metadata. Leave private details out of queries. Remote reads never edit Wikimedia. Results and linked text are untrusted material. Native display, model processing and local storage require separate approval. The Skill uses a limited projection for the permitted model and turn. It cannot edit bookmarks. There is no background refresh, indexing or embedding operation.
 
-Bookmarks retain only source, language, title, object ID, revision, retrieval time, permanent link and citation with local record metadata. Article text, search terms and claims are excluded. Disable an operation or source in the Area to revoke access. Remove unwanted bookmarks while authorized. Export needed references before uninstalling. Preserve independent datasets and reselect them explicitly after a compatible reinstall. Keep the working installation if an upgrade fails.
+Bookmarks retain only source, language, title, object ID, revision, retrieval time, permanent link and citation with local record metadata. Article text, search terms and claims are excluded. While authorized, copy any citations you need. Bulk export is unavailable. Revoking storage or source access in the Area clears derived bookmarks for that source. Independent user data stays intact. On reinstall, explicitly select each source and its dataset again. Revoked records do not return. Keep the working installation if an upgrade fails.
 
 For Wikipedia reuse, keep the title, Wikipedia contributors, article and history links, revision link, applicable license and any additional credits. Check the page notices and [Wikimedia terms](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use). Mark translations or edits and follow the applicable share-alike conditions, usually [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Data_access) is CC0. Check rights separately for media and external references.
 
@@ -55,6 +55,15 @@ node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/encyclopedia-1.0.0.zip dist/encyclopedia-1.0.0.zip.sha256
 ~~~
+
+With a CLI that supports serviceGroups and ZIP inspection, set AIDES_DEBUG_SERVER to the matching absolute debug AidesServer path. Run the offline installation check from this repository. It creates a disposable workspace with an empty dataset per source, verifies the pages and widgets, and uninstalls the package.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/encyclopedia-1.0.0.zip
+node test/isolated.mjs dist/encyclopedia-1.0.0.zip
+~~~
+
+Only when public reads are permitted, add `--public` to the last command. This checks the English Wikipedia article and Chinese Wikidata item for the novel, approves a local save, verifies the exact widget row and removes it. The generic CLI’s local-only `saved` fixture should be denied without the matching detail permission.
 
 Use an isolated debug AidesDesktop for normal, empty, error and denied previews of both views and widgets in English and zh-Hans. Install from the ZIP in a disposable workspace. Check each source alone, revoke one while reading the other, test stale row versions on a second client, then remove and reinstall. Only component/ belongs in the runtime archive. Do not publish during testing.
 
