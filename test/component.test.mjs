@@ -87,3 +87,28 @@ for (const { id, entry } of manifest.connectors) {
     assert.equal(operations.length, 7)
   })
 }
+
+test('Fixtures exercise each allowed operation and its denial boundary', () => {
+  const cases = load('../test/fixtures/contracts.json')
+  for (const { id, entry } of manifest.connectors) {
+    for (const { id: operation, availability } of load(entry).operations) {
+      const rows = cases.filter(x => x.connector === id && x.operation === operation)
+      for (const caller of availability) {
+        assert.ok(rows.some(x => x.caller === caller && x.expect === 'accept'), id + '/' + operation)
+      }
+      assert.ok(rows.some(x => x.expect === 'deny'), id + '/' + operation)
+    }
+    const detail = cases.find(x =>
+      x.connector === id && x.operation === routes[id][1] && x.output && x.expect === 'accept'
+    ).output
+    const [item] = detail.items
+    assert.equal(detail.source, id)
+    assert.equal(detail.favoriteTitle, item.title)
+    assert.equal(detail.favoriteID, item.pageid ?? item.qid)
+    assert.equal(detail.favoriteRevision, item.revision)
+    assert.equal(detail.favoriteURL, item.permalink)
+    assert.equal(detail.favoriteCitation, item.citation)
+    assert.ok(detail.favoriteCitation.includes(item.permalink))
+    assert.ok(detail.favoriteCitation.includes(item.license))
+  }
+})
