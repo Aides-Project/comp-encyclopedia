@@ -1,0 +1,2213 @@
+[
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "language": "fr",
+      "query": "Les Misérables"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "searchagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "pageid": "123"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "fr.evil",
+      "query": "Paris"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Paris",
+      "language": "en",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": 42
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "pageid": "1",
+      "headers": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "qid": 12
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "fr",
+      "qid": "Q12",
+      "headers": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en.evil",
+      "query": "a"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "a",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "view",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "total": 0,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "view",
+    "input": {
+      "limit": 21,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "agent",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "automation",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1,
+          "extract": "Text"
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "accept",
+    "output": {
+      "changed": 1,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "extract": "Text"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "unknown",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        },
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "accept",
+    "output": {
+      "changed": 1,
+      "revision": 2
+    }
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "widget",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "agent",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 0,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "view",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "total": 0,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "view",
+    "input": {
+      "limit": 21,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "agent",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "automation",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "expect": "deny",
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1,
+          "extract": "Text"
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "accept",
+    "output": {
+      "changed": 1,
+      "revision": 1
+    }
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "extract": "Text"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "unknown",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        },
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "widget",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "records": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0"
+        }
+      ],
+      "revision": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "accept",
+    "output": {
+      "changed": 1,
+      "revision": 2
+    }
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "widget",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "agent",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "remove",
+    "caller": "view",
+    "input": {
+      "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+      "version": 0,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": "42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://en.wikipedia.org/?curid=42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "citation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageid": "42",
+          "extract": "Example introduction.",
+          "qid": "Q42",
+          "history": "https://en.wikipedia.org/w/index.php?curid=42&action=history",
+          "attribution": "Wikipedia contributors",
+          "redirectedFrom": "",
+          "disambiguation": false
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://en.wikipedia.org/w/index.php?oldid=123",
+      "favoriteCitation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "pageid": "42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://en.wikipedia.org/?curid=42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "citation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageid": "42",
+          "extract": "Example introduction.",
+          "qid": "Q42",
+          "history": "https://en.wikipedia.org/w/index.php?curid=42&action=history",
+          "attribution": "Wikipedia contributors",
+          "redirectedFrom": "",
+          "disambiguation": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "articleagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "pageid": "42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://en.wikipedia.org/?curid=42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "citation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageid": "42",
+          "extract": "Example introduction.",
+          "qid": "Q42",
+          "history": "https://en.wikipedia.org/w/index.php?curid=42&action=history",
+          "attribution": "Wikipedia contributors",
+          "redirectedFrom": "",
+          "disambiguation": false
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://en.wikipedia.org/w/index.php?oldid=123",
+      "favoriteCitation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "article",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "pageid": "42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://en.wikipedia.org/?curid=42",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "citation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+          "pageid": "42",
+          "extract": "Example introduction.",
+          "qid": "Q42",
+          "history": "https://en.wikipedia.org/w/index.php?curid=42&action=history",
+          "attribution": "Wikipedia contributors",
+          "redirectedFrom": "",
+          "disambiguation": false
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://en.wikipedia.org/w/index.php?oldid=123",
+      "favoriteCitation": "Wikipedia contributors. Sample (en), 2026-01-01T00:00:00Z. https://en.wikipedia.org/w/index.php?oldid=123 · https://en.wikipedia.org/?curid=42 · https://en.wikipedia.org/w/index.php?curid=42&action=history · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "rateLimited",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "offline",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "offline",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "timeout",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "empty",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "empty",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "unavailable",
+      "source": "wikipedia",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "unavailable",
+          "source": "wikipedia",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "qid": "Q42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://www.wikidata.org/wiki/Q42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "citation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0",
+          "qid": "Q42",
+          "description": "",
+          "english": "Sample",
+          "chinese": ""
+        }
+      ],
+      "labels": [
+        {
+          "language": "en",
+          "title": "Sample",
+          "description": "",
+          "article": "",
+          "url": ""
+        }
+      ],
+      "claims": [
+        {
+          "property": "P50",
+          "value": "Q7",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example author"
+        },
+        {
+          "property": "P577",
+          "value": "1900 (year)",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example date"
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "Q42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+      "favoriteCitation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "qid": "Q42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://www.wikidata.org/wiki/Q42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "citation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0",
+          "qid": "Q42",
+          "description": "",
+          "english": "Sample",
+          "chinese": ""
+        }
+      ],
+      "labels": [
+        {
+          "language": "en",
+          "title": "Sample",
+          "description": "",
+          "article": "",
+          "url": ""
+        }
+      ],
+      "claims": [
+        {
+          "property": "P50",
+          "value": "Q7",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example author"
+        },
+        {
+          "property": "P577",
+          "value": "1900 (year)",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example date"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "qid": "Q42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://www.wikidata.org/wiki/Q42",
+          "revision": "123",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "citation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0",
+          "qid": "Q42",
+          "description": "",
+          "english": "Sample",
+          "chinese": ""
+        }
+      ],
+      "labels": [
+        {
+          "language": "en",
+          "title": "Sample",
+          "description": "",
+          "article": "",
+          "url": ""
+        }
+      ],
+      "claims": [
+        {
+          "property": "P50",
+          "value": "Q7",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example author"
+        },
+        {
+          "property": "P577",
+          "value": "1900 (year)",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example date"
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "Q42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+      "favoriteCitation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "qid": "Q42"
+    },
+    "output": {
+      "status": "ok",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "ok",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": [
+        {
+          "title": "Sample",
+          "url": "https://www.wikidata.org/wiki/Q42",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "license": "CC0",
+          "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "citation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0",
+          "qid": "Q42",
+          "description": "",
+          "english": "Sample",
+          "chinese": ""
+        }
+      ],
+      "labels": [
+        {
+          "language": "en",
+          "title": "Sample",
+          "description": "",
+          "article": "",
+          "url": ""
+        }
+      ],
+      "claims": [
+        {
+          "property": "P50",
+          "value": "Q7",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example author"
+        },
+        {
+          "property": "P577",
+          "value": "1900 (year)",
+          "rank": "normal",
+          "qualifiers": "",
+          "references": "",
+          "kind": "value",
+          "statement": "Example date"
+        }
+      ],
+      "favoriteTitle": "Sample",
+      "favoriteID": "Q42",
+      "favoriteRevision": "123",
+      "favoriteURL": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+      "favoriteCitation": "Wikidata · Sample · Q42 · https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123 · CC0"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "rateLimited",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "offline",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "offline",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "timeout",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "empty",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "empty",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Sample"
+    },
+    "output": {
+      "status": "unavailable",
+      "source": "wikidata",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "summary": [
+        {
+          "status": "unavailable",
+          "source": "wikidata",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "unsupported",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1,
+          "extract": "Forbidden"
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikipedia",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "42",
+          "revision": "",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://en.wikipedia.org/w/index.php?oldid=123",
+          "citation": "Sample · Wikipedia contributors · revision 123 · CC BY-SA 4.0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikipedia",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "unsupported",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "123",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1,
+          "extract": "Forbidden"
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "saved",
+    "caller": "widget",
+    "input": {
+      "limit": 3,
+      "offset": 0,
+      "sort": "fetched",
+      "descending": true
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1b3fa176-ff03-4702-ae01-2c399afd9e69",
+          "source": "wikidata",
+          "language": "en",
+          "title": "Sample",
+          "objectID": "Q42",
+          "revision": "",
+          "fetched": "2026-01-02T03:04:05Z",
+          "permalink": "https://www.wikidata.org/wiki/Special:EntityData/Q42?revision=123",
+          "citation": "Sample · Wikidata · Q42 · revision 123 · CC0",
+          "version": 1
+        }
+      ],
+      "total": 1,
+      "partial": false,
+      "revision": 1
+    },
+    "expect": "deny"
+  }
+]
