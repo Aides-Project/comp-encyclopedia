@@ -1,0 +1,34 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.wikidata.name",
+  "accessibility": "@l10n:tile.wikidata.accessibility",
+  "target": "wikidata",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "state": {},
+  "actions": [],
+  "dataSources": [
+    {
+      "id": "saved",
+      "name": "@l10n:tile.read",
+      "operation": "saved",
+      "input": { "limit": 3, "offset": 0, "sort": "fetched", "descending": true }
+    }
+  ],
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.snapshot" },
+    {
+      "type": "list",
+      "source": "saved",
+      "fields": ["title", "language", "fetched", "revision", "source", "objectID"],
+      "columns": {
+        "title": { "label": "@l10n:tile.wikidata.title" },
+        "language": { "label": "@l10n:tile.language" },
+        "fetched": { "label": "@l10n:tile.fetched", "format": "dateTime", "timeZone": "local" },
+        "revision": { "label": "@l10n:tile.revision" },
+        "source": { "label": "@l10n:tile.source", "detail": true },
+        "objectID": { "label": "@l10n:tile.wikidata.objectID", "detail": true }
+      }
+    }
+  ]
+}
