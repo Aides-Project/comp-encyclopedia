@@ -42,7 +42,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，按[英文说明](README.md#development)分别使用工作流固定工具和支持这些来源能力协商的候选工具验证。为支持 ZIP 检查和 serviceGroups 的候选工具设置匹配的 AIDES_DEBUG_SERVER 调试版绝对路径，先按英文命令离线安装检查。仅在获准读取公开数据时追加 `--public`，串行执行七次公开读取，检查每个来源的两页结果、小说中英文条目和维基数据实体，并验证临时工作区的本地收藏、读回和移除。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)验证。将 AIDES_DEBUG_SERVER 设为配套调试程序的绝对路径，先离线检查 ZIP 和安装过程。仅在获准读取公开数据时追加 `--public`，串行执行七次公开读取，检查每个来源的两页结果、小说中英文条目和维基数据实体，并验证临时工作区的本地收藏、读回和移除。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 在隔离的调试版中预览两种语言的页面和小组件，覆盖正常、无数据、出错及拒绝四种状态。从 ZIP 安装到临时工作区，依次测试单一来源、撤权、另一台设备上的旧记录冲突、卸载及重装。运行包只包含 component/，测试时不发布。
 
