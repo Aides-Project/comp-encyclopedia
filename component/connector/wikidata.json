@@ -1088,6 +1088,447 @@
           "id": "wikidata"
         }
       }
+    },
+    {
+      "id": "saved",
+      "name": "List local Wikidata bookmarks",
+      "aliases": [
+        "查看本地收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "fetched"
+            ]
+          },
+          "descending": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "limit",
+          "offset",
+          "sort",
+          "descending"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "wikidata"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "enum": [
+                    "en",
+                    "zh",
+                    "fr",
+                    "de",
+                    "ja",
+                    "es",
+                    "it",
+                    "pt",
+                    "ko",
+                    "ru"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "objectID": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 13
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "fetched": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "permalink": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "language",
+                "title",
+                "objectID",
+                "revision",
+                "fetched",
+                "permalink",
+                "citation",
+                "version"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "partial",
+          "revision"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "wikidata",
+        "collection": "bookmarks"
+      }
+    },
+    {
+      "id": "save",
+      "name": "Add local Wikidata bookmark",
+      "aliases": [
+        "添加本地收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "wikidata"
+                  ]
+                },
+                "language": {
+                  "type": "string",
+                  "enum": [
+                    "en",
+                    "zh",
+                    "fr",
+                    "de",
+                    "ja",
+                    "es",
+                    "it",
+                    "pt",
+                    "ko",
+                    "ru"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "objectID": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 13
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "fetched": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "permalink": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "citation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "language",
+                "title",
+                "objectID",
+                "revision",
+                "fetched",
+                "permalink",
+                "citation"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "records",
+          "revision"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "revision"
+        ]
+      },
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "wikidata",
+        "collection": "bookmarks"
+      }
+    },
+    {
+      "id": "remove",
+      "name": "Remove local Wikidata bookmark",
+      "aliases": [
+        "移除本地收藏"
+      ],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "revision"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "revision"
+        ]
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "delete",
+        "slot": "wikidata",
+        "collection": "bookmarks"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "wikidata",
+      "name": "Wikidata bookmarks",
+      "version": 1,
+      "collections": [
+        {
+          "id": "bookmarks",
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "wikidata"
+                ]
+              },
+              "language": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "zh",
+                  "fr",
+                  "de",
+                  "ja",
+                  "es",
+                  "it",
+                  "pt",
+                  "ko",
+                  "ru"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "objectID": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 13
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "fetched": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "permalink": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              "citation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "id",
+              "source",
+              "language",
+              "title",
+              "objectID",
+              "revision",
+              "fetched",
+              "permalink",
+              "citation"
+            ]
+          },
+          "unique": [
+            "id"
+          ]
+        }
+      ]
     }
   ]
 }

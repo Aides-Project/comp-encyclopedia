@@ -49,3 +49,41 @@ for (const { id, entry } of manifest.connectors) {
     }
   })
 }
+
+for (const { id, entry } of manifest.connectors) {
+  const { operations, datasets } = load(entry)
+  test(id + ' bookmarks have a private v1 dataset and expose only citation metadata', () => {
+    const { saved, save, remove } = Object.fromEntries(
+      operations.filter(o => o.execution.adapter === 'storage').map(o => [o.id, o])
+    )
+    assert.equal(datasets.length, 1)
+    assert.equal(datasets[0].version, 1)
+    assert.equal(datasets[0].id, id)
+    assert.equal(datasets[0].collections.length, 1)
+    const [collection] = datasets[0].collections
+    const row = collection.schema
+    assert.equal(collection.id, 'bookmarks')
+    assert.equal(row.additionalProperties, false)
+    assert.deepEqual(row.properties.source.enum, [id])
+    assert.deepEqual(new Set(row.required), new Set([
+      'id', 'source', 'language', 'title', 'objectID', 'revision', 'fetched', 'permalink', 'citation'
+    ]))
+    assert.deepEqual(row.required, Object.keys(row.properties))
+    assert.deepEqual(save.input.properties.records.items, row)
+    for (const [op, action, effect] of [
+      [saved, 'list', 'read'], [save, 'commit', 'create'], [remove, 'delete', 'delete']
+    ]) {
+      assert.deepEqual(op.execution, { adapter: 'storage', action, slot: id, collection: 'bookmarks' })
+      assert.deepEqual(op.effects, [effect])
+      assert.deepEqual(op.availability, op === saved ? ['view', 'widget'] : ['view'])
+    }
+    assert.equal(save.input.properties.records.maxItems, 1)
+    assert.ok(save.input.required.includes('revision'))
+    assert.deepEqual(new Set(remove.input.required), new Set(['id', 'version', 'revision']))
+    const listed = saved.output.properties.items.items
+    assert.deepEqual(listed.properties, { ...row.properties, version: remove.input.properties.version })
+    assert.ok(listed.required.includes('version'))
+    assert.ok(saved.output.required.includes('revision'))
+    assert.equal(operations.length, 7)
+  })
+}
