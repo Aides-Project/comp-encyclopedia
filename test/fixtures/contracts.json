@@ -173,5 +173,173 @@
       "headers": {}
     },
     "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "widget",
+    "input": {
+      "language": "en",
+      "query": "Les Misérables",
+      "cursor": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "view",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "widget",
+    "input": {
+      "language": "zh",
+      "qid": "Q180736"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentity",
+    "caller": "view",
+    "input": {
+      "language": "en",
+      "qid": 12
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "getentityagent",
+    "caller": "agent",
+    "input": {
+      "language": "fr",
+      "qid": "Q12",
+      "headers": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentities",
+    "caller": "view",
+    "input": {
+      "language": "en.evil",
+      "query": "a"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "wikidata",
+    "operation": "searchentitiesagent",
+    "caller": "agent",
+    "input": {
+      "language": "en",
+      "query": "a",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
   }
 ]

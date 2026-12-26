@@ -5,7 +5,8 @@ import { test } from 'node:test'
 const load = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
 const manifest = load('component.json')
 const routes = {
-  wikipedia: ['search', 'article']
+  wikipedia: ['search', 'article'],
+  wikidata: ['searchentities', 'getentity']
 }
 
 test('Encyclopedia uses stable identity and compatible host v1', () => {

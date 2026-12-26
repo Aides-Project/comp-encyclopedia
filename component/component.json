@@ -8,6 +8,7 @@
   "license": "MIT",
   "keywords": ["Wikipedia", "Wikidata", "citation", "entity", "百科", "维基百科", "维基数据", "引用"],
   "connectors": [
-    {"id": "wikipedia", "name": "Wikipedia", "entry": "connector/wikipedia.json"}
+    {"id": "wikipedia", "name": "Wikipedia", "entry": "connector/wikipedia.json"},
+    {"id": "wikidata", "name": "Wikidata", "entry": "connector/wikidata.json"}
   ]
 }
