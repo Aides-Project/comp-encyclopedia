@@ -15,7 +15,7 @@ const [zip, mode] = process.argv.slice(2)
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 assert(zip && isAbsolute(server) && isAbsolute(cli))
 assert(mode === undefined || mode === '--public')
-const { manageRequest } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, planWidgetPlacement, checkWidgetPlacement } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const check = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(check('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = check('inspect', zip)
@@ -37,12 +37,17 @@ const child = spawn(server, ['serve'], { cwd: home, env, stdio: 'ignore' })
 const stopped = once(child, 'exit').catch(() => {})
 let token
 const id = () => randomUUID().toUpperCase()
-const call = async (route, body) => {
+const call = async (route, body, expectedDenial) => {
   const reply = await fetch('http://127.0.0.1:' + port + '/api/v1/' + route, {
     redirect: 'error', signal: AbortSignal.timeout(45000), method: body ? 'POST' : 'GET',
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
     body: body ? JSON.stringify(body) : undefined
   })
+  if (expectedDenial === 403) {
+    await reply.body?.cancel()
+    assert.equal(reply.status, 403, 'A hidden widget must deny ' + body.action)
+    return
+  }
   assert.ok(reply.ok, [route, body?.action, body?.operation, reply.status].join(' '))
   return reply.json()
 }
@@ -77,21 +82,34 @@ try {
     const search = wiki ? 'search' : 'searchentities'
     const detail = wiki ? 'article' : 'getentity'
     const bind = async (kind, extra) => {
-      await change('bind', { binding: { area, installation, kind, entry, enabled: true, ...extra } })
-      const row = (await catalog()).bindings.find(b => b.installation === installation && b.kind === kind && b.entry === entry)
-      assert(row)
-      return row
+      const before = await catalog()
+      await api('bind', { revision: before.revision, binding: { area, installation, kind, entry, enabled: true, ...extra } })
+      const snapshot = await catalog()
+      const created = snapshot.bindings.filter(b => b.area === area && b.installation === installation &&
+        b.kind === kind && b.entry === entry && !before.bindings.some(old => old.id === b.id))
+      assert.equal(created.length, 1)
+      return { row: created[0], snapshot }
     }
     const { dataset } = await change('createDataset', { area, installation, entry, name: entry })
-    const grant = await bind('connector', {
+    const { row: grant } = await bind('connector', {
       slots: { [entry]: { dataset, permissions: ['read', 'manage'] } },
       operations: mode ? ['saved', search, detail, 'save', 'remove'] : ['saved', detail],
       dataPurposes: mode ? ['display', 'storage'] : ['display']
     })
     const pages = {}
     for (const kind of ['view', 'widget']) {
-      const surface = await bind(kind, { connector: grant.id })
+      const { row: surface, snapshot } = await bind(kind, { connector: grant.id })
+      assert.equal(surface.connector, grant.id)
       const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
+      if (kind === 'widget') {
+        const request = planWidgetPlacement(snapshot, surface, id())
+        if (request) {
+          await call('components/manage', manageRequest('page', scope, hostRequirements), 403)
+          const receipt = await api('widgetLayout', request)
+          checkWidgetPlacement(await catalog(), request, receipt)
+          console.log(entry, 'hidden widget denied, placement and dashboard verified')
+        }
+      }
       const { page } = await api('page', scope)
       const definition = new URL('../component/' + kind + 's/' + entry + '.json', import.meta.url)
       const { widgetPresentation, ...livePage } = JSON.parse(readFileSync(definition))
