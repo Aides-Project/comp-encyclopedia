@@ -1,5 +1,21 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 2 },
+      "large": { "maxRows": 3 }
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:widget.wikipedia.sample.eclipse.title", "value": "@l10n:widget.wikipedia.sample.eclipse.value", "detail": "@l10n:widget.wikipedia.sample.eclipse.detail"},
+        {"title": "@l10n:widget.wikipedia.sample.aurora.title", "value": "@l10n:widget.wikipedia.sample.aurora.value", "detail": "@l10n:widget.wikipedia.sample.aurora.detail"},
+        {"title": "@l10n:widget.wikipedia.sample.meteor.title", "value": "@l10n:widget.wikipedia.sample.meteor.value", "detail": "@l10n:widget.wikipedia.sample.meteor.detail"}
+      ]
+    }
+  },
   "title": "@l10n:widget.wikipedia.name",
   "accessibility": "@l10n:tile.wikipedia.accessibility",
   "target": "wikipedia",

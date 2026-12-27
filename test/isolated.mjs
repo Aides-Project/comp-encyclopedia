@@ -20,7 +20,7 @@ const check = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...ar
 assert.equal(check('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = check('inspect', zip)
 assert.equal(manifest.id, 'encyclopedia')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
 const port = listener.address().port
@@ -59,7 +59,7 @@ try {
   const area = id()
   await call('areas', { name: 'Synthetic reading area', icon: 'book', id: area })
   const api = (action, fields) => call('components/manage', manageRequest(action, fields, hostRequirements))
-  const catalog = () => api('catalog', { area })
+  const catalog = () => api('catalog', { area, localeCapability: 3 })
   const change = async (action, fields) => api(action, { revision: (await catalog()).revision, ...fields })
   const initial = await catalog()
   assert.equal(initial.installations.length, 0)
@@ -93,7 +93,12 @@ try {
       const surface = await bind(kind, { connector: grant.id })
       const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
       const { page } = await api('page', scope)
-      assert.deepEqual(page, JSON.parse(readFileSync(new URL('../component/' + kind + 's/' + entry + '.json', import.meta.url))))
+      const definition = new URL('../component/' + kind + 's/' + entry + '.json', import.meta.url)
+      const { widgetPresentation, ...livePage } = JSON.parse(readFileSync(definition))
+      assert.deepEqual(page, livePage)
+      if (kind === 'widget') {
+        assert.deepEqual(installed.widgetTemplates[entry], { size: livePage.size, widgetPresentation })
+      }
       pages[kind] = scope
     }
     async function invoke(kind, operation, input, source = operation) {

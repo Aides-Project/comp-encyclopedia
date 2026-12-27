@@ -62,6 +62,32 @@ for (const id of ['wikipedia', 'wikidata']) {
     for (const key of list.fields) assert.ok(row[key].trim(), key)
   })
 
+  test(id + ' previews distinct localized bookmarks within the local read limit', () => {
+    const { version, variants, sample } = widget.widgetPresentation
+    assert.equal(widget.size, 'medium')
+    assert.equal(version, 1)
+    assert.deepEqual(variants, {
+      small: { maxRows: 1 }, medium: { maxRows: 2 }, large: { maxRows: source.input.limit }
+    })
+    assert.equal(sample.rows.length, source.input.limit)
+    for (const locale of [english, chinese]) {
+      const titles = new Set()
+      for (const row of sample.rows) {
+        assert.deepEqual(Object.keys(row).sort(), ['detail', 'title', 'value'])
+        for (const key of Object.values(row)) {
+          assert.ok(key.startsWith('@l10n:widget.' + id + '.sample.'))
+          const text = locale[key.slice(6)]
+          assert.ok(text.trim())
+          assert.doesNotMatch(text, /:\/\/|[$\x00-\x1f\x7f{}<>]/)
+        }
+        titles.add(locale[row.title.slice(6)])
+        const value = locale[row.value.slice(6)]
+        assert.match(value, id === 'wikipedia' ? /^\d{2}:\d{2}$/ : /^Q[1-9]\d*$/)
+      }
+      assert.equal(titles.size, sample.rows.length)
+    }
+  })
+
   test(id + ' labels snapshots and recovery in both languages', () => {
     assert.equal(widget.title, '@l10n:widget.' + id + '.name')
     assert.equal(entry.name, english[widget.title.slice(6)])

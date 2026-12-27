@@ -10,7 +10,7 @@
 
 - 在选定语种的维基百科中检索标题和正文。核对页面编号、重定向目标、导言、修订时间、贡献者历史和关联的维基数据编号。遇到消歧页，先选具体条目再引用。
 - 按标签和别名检索维基数据。按 QID 读取语言链接、声明、等级、限定条件和参考来源。缺失的译文或引文需要另行核查。搜索摘要只用于选择候选。
-- 每个小组件按抓取时间从新到旧显示最多三条本地收藏。展开一行可核对来源和页面 ID 或 QID。重新加载只读本地快照。点按小组件标题回到对应来源，可主动查询最新版本。
+- 在“编辑小组件”中分别预览维基百科和维基数据。预览使用示例收藏，无需联网，也不读取你的收藏。仪表盘按抓取时间从新到旧显示本地收藏，小号（1×1）最多一条，中号（2×1，默认）最多两条，大号（2×2）最多三条。重新加载只读本地快照。点按小组件标题可查看页面 ID 或 QID 并核对最新版本。
 
 ## 开始使用 {#getting-started}
 
@@ -28,7 +28,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.6 或更新版本，客户端和工作区主机须支持第 4 版原生展示及对应的维基百科、维基数据服务适配器，双方均须支持 service v1、ecosystemServices v2 和 serviceGroups v1。缺少能力时先升级相应端。正式分发需通过目录审核。公开查询需要联网，无需维基媒体账户、密钥或付费套餐。
+需要 Aides 0.8.6 或更新版本，客户端和工作区主机须支持第 4 版原生展示及对应的维基百科、维基数据服务适配器，双方均须支持 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。缺少能力时先升级相应端。正式分发需通过目录审核。公开查询需要联网，无需维基媒体账户、密钥或付费套餐。
 
 可选择英语、中文、法语、德语、日语、西班牙语、意大利语、葡萄牙语、韩语和俄语。[维基媒体限额](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits)跨站共用。宿主遵循 [Action API 规则](https://wikitech.wikimedia.org/wiki/Robot_policy)，带应用标识串行请求。请等到提示的间隔结束再试。遇到断网、服务不可用、结果不全或超时，请保留另一来源的结果并说明未核实的部分。
 
@@ -42,9 +42,9 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)验证。将 AIDES_DEBUG_SERVER 设为配套调试程序的绝对路径，先离线检查 ZIP 和安装过程。仅在获准读取公开数据时追加 `--public`，串行执行七次公开读取，检查每个来源的两页结果、小说中英文条目和维基数据实体，并验证临时工作区的本地收藏、读回和移除。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)尚不支持新的 connectors 目录和小组件预览。本地开发请使用同时支持两者的同版 CLI 和 SDK，将 AIDES_COMPONENT_CLI 设为 cli/index.mts 的绝对路径。新工具通过审核并发布后再统一更新工作流引用。按[英文开发步骤](README.md#development)验证。将 AIDES_DEBUG_SERVER 设为配套调试程序的绝对路径，先离线检查 ZIP 和安装过程。仅在获准读取公开数据时追加 `--public`，串行执行七次公开读取，检查每个来源的两页结果、小说中英文条目和维基数据实体，并验证临时工作区的本地收藏、读回和移除。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
-在隔离的调试版中预览两种语言的页面和小组件，覆盖正常、无数据、出错及拒绝四种状态。从 ZIP 安装到临时工作区，依次测试单一来源、撤权、另一台设备上的旧记录冲突、卸载及重装。运行包只包含 component/，测试时不发布。
+在隔离的调试版中预览两种语言的页面和小组件，覆盖正常、无数据、出错及拒绝四种状态。通过 `--widget-size` 分别指定 small、medium、large 验证三档预览。从 ZIP 安装到临时工作区，依次测试单一来源、撤权、另一台设备上的旧记录冲突、卸载及重装。运行包只包含 component/，测试时不发布。
 
 ## 贡献 {#contributing}
 

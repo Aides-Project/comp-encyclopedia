@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Wikipedia and Wikidata bookmarks offline in three widget sizes. Each preview uses examples and leaves your local bookmarks private.
+
+### Upgrade
+
+- This update requires Aides 0.8.6 or later on the client and workspace host. Existing bookmark datasets and permissions stay in place.
+
 ## 1.0.0
 
 ### Added

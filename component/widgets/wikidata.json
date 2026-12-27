@@ -1,5 +1,21 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 2 },
+      "large": { "maxRows": 3 }
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:widget.wikidata.sample.novel.title", "value": "@l10n:widget.wikidata.sample.novel.value", "detail": "@l10n:widget.wikidata.sample.novel.detail"},
+        {"title": "@l10n:widget.wikidata.sample.musical.title", "value": "@l10n:widget.wikidata.sample.musical.value", "detail": "@l10n:widget.wikidata.sample.musical.detail"},
+        {"title": "@l10n:widget.wikidata.sample.author.title", "value": "@l10n:widget.wikidata.sample.author.value", "detail": "@l10n:widget.wikidata.sample.author.detail"}
+      ]
+    }
+  },
   "title": "@l10n:widget.wikidata.name",
   "accessibility": "@l10n:tile.wikidata.accessibility",
   "target": "wikidata",

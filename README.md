@@ -10,7 +10,7 @@ Find Wikipedia articles and compare Wikidata entities across languages. Follow a
 
 - Wikipedia searches article titles and text in the selected edition. Check the page ID, redirect target, introduction, revision time, contributor history and linked Wikidata ID. Choose a specific article before citing a disambiguation result.
 - Wikidata searches labels and aliases. Look up a QID to compare language links, statements, ranks, qualifiers and references. A missing translation or citation remains a gap. Search snippets only help select a candidate.
-- Each widget shows up to three local bookmarks, newest first. Expand a row to see the source and page ID or QID. Reloading only checks local snapshots. Open the widget heading to return to the source and check the current revision.
+- In **Edit widgets**, preview Wikipedia and Wikidata separately with example bookmarks. The previews work offline without opening your saved list. On the dashboard, small (1×1), medium (2×1, default) and large (2×2) show up to one, two and three local bookmarks respectively, newest first. Reloading only checks local snapshots. Open the widget heading to see page IDs or QIDs and check the current revision.
 
 ## Getting started
 
@@ -28,7 +28,7 @@ For a guided check, ask “Which source supports each date? Show the revision li
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2 and serviceGroups v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
 
 The available editions and search languages are English, Chinese, French, German, Japanese, Spanish, Italian, Portuguese, Korean and Russian. [Wikimedia limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits) apply across sites. The host sends identified, serialized requests under the [Action API rules](https://wikitech.wikimedia.org/wiki/Robot_policy). Respect the retry interval. If a source is offline, unavailable, incomplete or timed out, keep results from the other source and report what could not be checked.
 
@@ -42,7 +42,7 @@ For Wikipedia reuse, keep the title, Wikipedia contributors, article and history
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. The [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates the new connectors directory and widget previews. For local development use a matching CLI and SDK with support for both. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. Check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements. Update the workflow pins together after the reviewed tools are published.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -65,7 +65,7 @@ node test/isolated.mjs dist/encyclopedia-1.0.0.zip
 
 Only when public reads are permitted, add `--public` to the last command. This performs seven serial reads. It checks two search pages per source, the English and Chinese articles and the novel’s Wikidata item. It also approves a local save for each source, verifies the exact widget row and removes it. The generic CLI’s local-only `saved` fixture should be denied without the matching detail permission.
 
-Use an isolated debug AidesDesktop for normal, empty, error and denied previews of both views and widgets in English and zh-Hans. Install from the ZIP in a disposable workspace. Check each source alone, revoke one while reading the other, test stale row versions on a second client, then remove and reinstall. Only component/ belongs in the runtime archive. Do not publish during testing.
+Use an isolated debug AidesDesktop for normal, empty, error and denied previews of both views and widgets in English and zh-Hans. Repeat widget previews with `--widget-size small`, `--widget-size medium` and `--widget-size large`. Install from the ZIP in a disposable workspace. Check each source alone, revoke one while reading the other, test stale row versions on a second client, then remove and reinstall. Only component/ belongs in the runtime archive. Do not publish during testing.
 
 ## Contributing
 
