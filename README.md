@@ -28,7 +28,7 @@ For a guided check, ask “Which source supports each date? Show the revision li
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2 and serviceGroups v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Wikipedia and Wikidata service adapters on both endpoints. The client and workspace host must support service v1, ecosystemServices v2 and serviceGroups v1. If a required capability is missing, upgrade the affected endpoint. Official distribution requires an approved catalog entry. Public queries need internet access and no Wikimedia account, API key or paid plan.
 
 The available editions and search languages are English, Chinese, French, German, Japanese, Spanish, Italian, Portuguese, Korean and Russian. [Wikimedia limits](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits) apply across sites. The host sends identified, serialized requests under the [Action API rules](https://wikitech.wikimedia.org/wiki/Robot_policy). Respect the retry interval. If a source is offline, unavailable, incomplete or timed out, keep results from the other source and report what could not be checked.
 

@@ -13,7 +13,7 @@ test('Encyclopedia uses stable identity and compatible host v1', () => {
   assert.equal(manifest.id, 'encyclopedia')
   assert.equal(manifest.schemaVersion, 1)
   assert.equal(manifest.version, '1.0.0')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.connectors.map(x => x.id), Object.keys(routes))
 })
 

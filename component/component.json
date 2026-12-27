@@ -3,7 +3,7 @@
   "id": "encyclopedia",
   "name": "Encyclopedia",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find Wikipedia articles and compare Wikidata entities across languages.",
   "license": "MIT",
   "keywords": [
@@ -20,12 +20,12 @@
     {
       "id": "wikipedia",
       "name": "Wikipedia",
-      "entry": "connector/wikipedia.json"
+      "entry": "connectors/wikipedia.json"
     },
     {
       "id": "wikidata",
       "name": "Wikidata",
-      "entry": "connector/wikidata.json"
+      "entry": "connectors/wikidata.json"
     }
   ],
   "skills": [

@@ -28,7 +28,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更新版本，客户端和工作区主机须支持第 4 版原生展示及对应的维基百科、维基数据服务适配器，双方均须支持 service v1、ecosystemServices v2 和 serviceGroups v1。缺少能力时先升级相应端。正式分发需通过目录审核。公开查询需要联网，无需维基媒体账户、密钥或付费套餐。
+需要 Aides 0.8.6 或更新版本，客户端和工作区主机须支持第 4 版原生展示及对应的维基百科、维基数据服务适配器，双方均须支持 service v1、ecosystemServices v2 和 serviceGroups v1。缺少能力时先升级相应端。正式分发需通过目录审核。公开查询需要联网，无需维基媒体账户、密钥或付费套餐。
 
 可选择英语、中文、法语、德语、日语、西班牙语、意大利语、葡萄牙语、韩语和俄语。[维基媒体限额](https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits)跨站共用。宿主遵循 [Action API 规则](https://wikitech.wikimedia.org/wiki/Robot_policy)，带应用标识串行请求。请等到提示的间隔结束再试。遇到断网、服务不可用、结果不全或超时，请保留另一来源的结果并说明未核实的部分。
 

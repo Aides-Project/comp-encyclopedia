@@ -24,7 +24,7 @@ for (const [id, search, detail, key] of [
   ['wikidata', 'searchentities', 'getentity', 'qid']
 ]) {
   const page = load('views/' + id + '.json')
-  const connector = load('connector/' + id + '.json')
+  const connector = load('connectors/' + id + '.json')
   const ops = Object.fromEntries(connector.operations.map(op => [op.id, op]))
   const actions = Object.fromEntries(page.actions.map(action => [action.id, action]))
   const nodes = walk(page.layout)
